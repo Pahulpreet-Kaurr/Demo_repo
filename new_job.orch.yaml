@@ -1,0 +1,63 @@
+type: "orchestration"
+version: "1.0"
+pipeline:
+  components:
+    Start:
+      type: "start"
+      transitions:
+        unconditional:
+        - "Database Query"
+      parameters:
+        componentName: "Start"
+    Database Query:
+      type: "database-query"
+      parameters:
+        componentName: "Database Query"
+        basicAdvancedMode: "Basic"
+        databaseType: "Snowflake"
+        connectionUrl: "jdbc:snowflake://ILJIJCN-GJ73124.snowflakecomputing.com"
+        passwordType: "Password"
+        username: "PAHULPREETK"
+        password: "pass_snowflake"
+        connectionOptions:
+        - - "warehouse"
+          - "COMPUTE_WH"
+        - - "database"
+          - "INTERNAL_TRAINING"
+        - - "schema"
+          - "JAFFLE_TRIAL"
+        fetchSize:
+        dataSchema: "JAFFLE_TRIAL"
+        dataSource: "ORDERS"
+        dataSelection:
+        - "ORDER_ID"
+        - "ORDER_DATE"
+        - "PRODUCT_ID"
+        dataSourceFilter:
+        combineFilters: "And"
+        limit: "100"
+        type: "Standard"
+        primaryKeys:
+        warehouse1: "[Environment Default]"
+        database: "[Environment Default]"
+        schema: "[Environment Default]"
+        targetTable: "orders_dpc"
+        stage1: "[Custom]"
+        stagePlatform: "Snowflake Managed"
+        loadOptions:
+        sshTunnel:
+      postProcessing:
+        updateOutputMessage:
+        updateScalarVariables:
+design:
+  components:
+    Start:
+      position:
+        x: -390
+        "y": -30
+      tempMetlId: 1
+    Database Query:
+      position:
+        x: -230
+        "y": -30
+      tempMetlId: 3

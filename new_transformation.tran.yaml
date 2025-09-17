@@ -1,0 +1,68 @@
+type: "transformation"
+version: "1.0"
+pipeline:
+  components:
+    CUSTOMER:
+      type: "table-input"
+      parameters:
+        componentName: "CUSTOMER"
+        database: "[Environment Default]"
+        schema: "[Environment Default]"
+        targetTable: "CUSTOMER"
+        columnNames:
+        - "CUSTOMER_ID"
+        - "FIRST_NAME"
+        - "LAST_NAME"
+        timeOffset:
+    Calculator:
+      type: "calculator"
+      sources:
+      - "CUSTOMER"
+      parameters:
+        componentName: "Calculator"
+        includeInputColumns: "Yes"
+        calculations:
+        - - "\"FIRST_NAME\"||' '||\"LAST_NAME\""
+          - "FULL_NAME"
+    CUSTOMER_TR:
+      type: "table-output"
+      sources:
+      - "Calculator"
+      parameters:
+        componentName: "CUSTOMER_TR"
+        warehouse: "[Environment Default]"
+        database: "[Environment Default]"
+        schema: "[Environment Default]"
+        targetTable: "CUSTOMER_TR"
+        fixDataTypeMismatches: "No"
+        columnMapping:
+        - - "CUSTOMER_ID"
+          - "ID"
+        - - "FIRST_NAME"
+          - "FIRST_NAME"
+        - - "LAST_NAME"
+          - "LAST_NAME"
+        - - "FULL_NAME"
+          - "FULL_NAME"
+        orderBy:
+        outputMode: "Append"
+      postProcessing:
+        updateOutputMessage:
+        updateScalarVariables:
+design:
+  components:
+    CUSTOMER:
+      position:
+        x: 230
+        "y": 110
+      tempMetlId: 1
+    Calculator:
+      position:
+        x: 340
+        "y": 110
+      tempMetlId: 2
+    CUSTOMER_TR:
+      position:
+        x: 450
+        "y": 110
+      tempMetlId: 3
